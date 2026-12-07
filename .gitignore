@@ -1,0 +1,6 @@
+__pycache__/
+*.pyc
+*.bak
+
+# Entrada antigua de autoarranque (ya no se usa)
+capturador.desktop
