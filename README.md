@@ -4,8 +4,6 @@
 
 **Herramienta ligera e instantánea para recortes de pantalla en XFCE / X11, inspirada en la Herramienta Recortes de Windows.**
 
-Español · [English](README.md)
-
 ![Python](https://img.shields.io/badge/Python-3-3776AB?logo=python&logoColor=white)
 ![GTK](https://img.shields.io/badge/GTK-3-7FE719?logo=gtk&logoColor=white)
 ![Plataforma](https://img.shields.io/badge/plataforma-Linux%20%2F%20X11-FCC624?logo=linux&logoColor=black)
