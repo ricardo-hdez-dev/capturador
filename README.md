@@ -2,44 +2,44 @@
 
 # Capturador
 
-**A lightweight, instant screen snipping tool for XFCE / X11, inspired by the Windows Snipping Tool.**
+**Herramienta ligera e instantánea para recortes de pantalla en XFCE / X11, inspirada en la Herramienta Recortes de Windows.**
 
-[Español](README.es.md) · English
+Español · [English](README.md)
 
 ![Python](https://img.shields.io/badge/Python-3-3776AB?logo=python&logoColor=white)
 ![GTK](https://img.shields.io/badge/GTK-3-7FE719?logo=gtk&logoColor=white)
-![Platform](https://img.shields.io/badge/platform-Linux%20%2F%20X11-FCC624?logo=linux&logoColor=black)
-![License](https://img.shields.io/badge/license-MIT-F963A2)
+![Plataforma](https://img.shields.io/badge/plataforma-Linux%20%2F%20X11-FCC624?logo=linux&logoColor=black)
+![Licencia](https://img.shields.io/badge/licencia-MIT-F963A2)
 
-<img src="docs/screenshot.png" alt="Capturador screenshot" width="720">
+<img src="docs/screenshot.png" alt="Captura del Capturador" width="720">
 
 </div>
 
-## Why
+## Por qué
 
-The default XFCE screenshot tool felt slow and dated for quick snips. Capturador opens instantly with `PrintScreen`: drag over an area and it lands on your clipboard, ready to paste.
+La herramienta de capturas de XFCE se sentía lenta y anticuada para recortes rápidos. Capturador se abre al instante con `ImprPant`: arrastras sobre una zona y queda en el portapapeles, lista para pegar.
 
-## Features
+## Características
 
-- **Pixel-exact selection**: freezes every monitor in memory and shows the image at 1:1 scale in an override-redirect window, so the window manager can't move, resize or offset it. What you select is exactly what you get.
-- **Multi-monitor aware**, including monitors with different resolutions and offsets.
-- **Clipboard first**: copies the image automatically (via `xclip`) and shows a desktop notification.
-- **Single instance**: a file lock (`fcntl`) prevents two overlays when `PrintScreen` is pressed twice.
-- **Zero idle cost**: no temp files, no background process and no animations while you choose.
+- **Selección exacta al píxel**: congela todos los monitores en memoria y muestra la imagen a escala 1:1 en una ventana *override-redirect*, así el gestor de ventanas no puede moverla, redimensionarla ni desplazarla. Lo que seleccionas es exactamente lo que obtienes.
+- **Varios monitores**, incluso con resoluciones y posiciones distintas.
+- **Directo al portapapeles**: copia la imagen automáticamente (con `xclip`) y muestra una notificación.
+- **Una sola instancia**: un bloqueo de archivo (`fcntl`) evita dos capturadores si presionas `ImprPant` dos veces.
+- **Cero consumo en espera**: sin archivos temporales, sin procesos en segundo plano y sin animaciones mientras eliges.
 
-## Usage
+## Uso
 
-| Input | Result |
+| Acción | Resultado |
 |---|---|
-| `PrintScreen` | Open Capturador |
-| Drag | Copy the selected area to the clipboard |
-| `Shift` on release | Copy **and** save to `~/Pictures/Screenshots` |
-| `Enter` | Copy the monitor under the pointer |
-| `S` | Save (and copy) the monitor under the pointer |
-| Right click | Undo the current selection |
-| `Esc` | Cancel |
+| `ImprPant` | Abrir Capturador |
+| Arrastrar | Copiar la zona seleccionada al portapapeles |
+| `Shift` al soltar | Copiar **y** guardar en `~/Imágenes/Screenshots` |
+| `Enter` | Copiar el monitor donde está el ratón |
+| `S` | Guardar (y copiar) el monitor donde está el ratón |
+| Clic derecho | Deshacer la selección |
+| `Esc` | Cancelar |
 
-## Requirements
+## Requisitos
 
 Arch Linux / CachyOS:
 
@@ -47,7 +47,7 @@ Arch Linux / CachyOS:
 sudo pacman -S python python-gobject python-cairo gtk3 xclip libnotify
 ```
 
-## Installation
+## Instalación
 
 ```bash
 git clone https://github.com/ricardo-hdez-dev/capturador.git
@@ -55,16 +55,16 @@ cd capturador
 ./install.sh
 ```
 
-The installer copies the script to `~/.local/bin/capturador` and binds it to `PrintScreen` in XFCE.
-To remove it, run `./uninstall.sh`, which also restores the default XFCE shortcut.
+El instalador copia el script a `~/.local/bin/capturador` y lo asigna a `ImprPant` en XFCE.
+Para quitarlo, ejecuta `./uninstall.sh`, que también restaura el atajo original de XFCE.
 
-## How it works
+## Cómo funciona
 
-1. Grabs the whole X11 root window into a `GdkPixbuf` the moment it starts.
-2. Opens a borderless `POPUP` window covering every monitor and paints that frozen image with Cairo, dimming everything outside the selection.
-3. Grabs pointer and keyboard through `Gdk.Seat` (with retries, in case the shortcut key is still held).
-4. Crops the selected area from the frozen image and sends it to the clipboard.
+1. Al iniciar, copia toda la ventana raíz de X11 a un `GdkPixbuf`.
+2. Abre una ventana `POPUP` sin bordes que cubre todos los monitores y dibuja esa imagen congelada con Cairo, oscureciendo lo que queda fuera de la selección.
+3. Captura el ratón y el teclado con `Gdk.Seat` (con reintentos, por si la tecla del atajo sigue presionada).
+4. Recorta la zona elegida de la imagen congelada y la envía al portapapeles.
 
-## License
+## Licencia
 
 [MIT](LICENSE)
