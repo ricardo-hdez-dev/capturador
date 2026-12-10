@@ -37,6 +37,34 @@ SAVE_DIR = os.path.join(
 MIN_SIZE = 4          # px mínimos para considerar una selección válida
 DIM_ALPHA = 0.45      # oscurecimiento fuera de la selección
 ACCENT = (0.30, 0.62, 1.0)
+PANEL_BG = (0.08, 0.08, 0.08)   # fondo de la barra de ayuda y de la etiqueta
+TEXT = (1.0, 1.0, 1.0)
+MUTED = (0.85, 0.85, 0.85)
+
+
+def load_colors():
+    """Colores opcionales: ~/.config/capturador/colores.conf (accent/bg/text/muted = #RRGGBB).
+    Lo escribe, por ejemplo, carrusel-wallpaper para seguir el tema del escritorio."""
+    global ACCENT, PANEL_BG, TEXT, MUTED
+    base = os.environ.get("XDG_CONFIG_HOME") or os.path.expanduser("~/.config")
+    try:
+        with open(os.path.join(base, "capturador", "colores.conf"), encoding="utf-8") as f:
+            lines = f.read().splitlines()
+    except OSError:
+        return
+    vals = {}
+    for line in lines:
+        key, sep, value = line.partition("=")
+        value = value.strip().lstrip("#")
+        if sep and len(value) == 6:
+            try:
+                vals[key.strip()] = tuple(int(value[i:i + 2], 16) / 255 for i in (0, 2, 4))
+            except ValueError:
+                pass
+    ACCENT = vals.get("accent", ACCENT)
+    PANEL_BG = vals.get("bg", PANEL_BG)
+    TEXT = vals.get("text", TEXT)
+    MUTED = vals.get("muted", MUTED)
 
 
 def acquire_single_instance_lock():
@@ -204,10 +232,10 @@ class Capturador:
         ext = cr.text_extents(label)
         lx = x
         ly = y - 8 if y > 28 else y + h + ext.height + 10
-        cr.set_source_rgba(0.08, 0.08, 0.08, 0.85)
+        cr.set_source_rgba(*PANEL_BG, 0.85)
         cr.rectangle(lx, ly - ext.height - 5, ext.width + 12, ext.height + 10)
         cr.fill()
-        cr.set_source_rgb(1, 1, 1)
+        cr.set_source_rgb(*TEXT)
         cr.move_to(lx + 6, ly)
         cr.show_text(label)
 
@@ -239,7 +267,7 @@ class Capturador:
         cr.arc(bx + r, by + bar_h - r, r, 1.5708, 3.1416)
         cr.arc(bx + r, by + r, r, 3.1416, 4.7124)
         cr.close_path()
-        cr.set_source_rgba(0.08, 0.08, 0.08, 0.88)
+        cr.set_source_rgba(*PANEL_BG, 0.88)
         cr.fill()
 
         x = bx + pad
@@ -249,7 +277,7 @@ class Capturador:
             cr.move_to(x, base)
             cr.show_text(key)
             x += cr.text_extents(key).x_advance + 6
-            cr.set_source_rgba(0.85, 0.85, 0.85, 1)
+            cr.set_source_rgb(*MUTED)
             cr.move_to(x, base)
             cr.show_text(action)
             x += cr.text_extents(action).x_advance + gap
@@ -332,6 +360,7 @@ def main():
     if shot is None:
         notify("Error", "No se pudo capturar la pantalla")
         sys.exit(1)
+    load_colors()  # después de capturar: la captura sigue siendo instantánea
     Capturador(shot)
     Gtk.main()
 
